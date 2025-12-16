@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.cci.tpjava.front.MainViewController">
+
+    <!-- En-tête -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #2c3e50;">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+            <children>
+                <Label style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Gestion du café" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Contenu principal scrollable -->
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true">
+            <content>
+                <VBox prefHeight="628.0" prefWidth="377.0" spacing="20">
+                    <padding>
+                        <Insets bottom="15" left="15" right="15" top="15" />
+                    </padding>
+
+                    <!-- Section Produits -->
+                    <children>
+                        <VBox spacing="10">
+                            <children>
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Produits disponibles" />
+
+                                <TableView fx:id="productsTable" prefHeight="200.0">
+                                    <columns>
+                                        <TableColumn fx:id="productNameColumn" prefWidth="276.0" text="Produit" />
+                                        <TableColumn fx:id="productPriceColumn" minWidth="0.0" prefWidth="70.0" text="Prix" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <!-- Section Commandes -->
+                        <VBox spacing="10">
+                            <children>
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Commandes" />
+
+                                <TableView fx:id="ordersTable" prefHeight="250.0">
+                                    <columns>
+                                        <TableColumn fx:id="orderIdColumn" prefWidth="120" text="N° commande" />
+                                        <TableColumn fx:id="orderTotalColumn" prefWidth="100" text="Montant" />
+                                        <TableColumn fx:id="orderStatusColumn" prefWidth="126.0" text="Statut" />
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="10">
+                                    <children>
+                                        <Button fx:id="markPaidButton" onAction="#onMarkPaid" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Marquer PAYÉ" />
+                                        <Button fx:id="markCancelledButton" onAction="#onMarkCancelled" style="-fx-background-color: #c0392b; -fx-text-fill: white;" text="Marquer ANNULÉ" />
+                                        <Button fx:id="viewOrderButton" onAction="#onViewOrder" text="Voir le détail" />
+                                    </children>
+                                </HBox>
+
+                                <Label fx:id="messageLabel" style="-fx-text-fill: #7f8c8d;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
